@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Screening Engine — a microgrid investment alchemy</title>
+<style>
+  :root {
+    --ink: #16130c;
+    --ink-2: #1f1a10;
+    --ink-3: #2a2316;
+    --gold: #c9a227;
+    --gold-bright: #e8c34a;
+    --gold-dim: #8a7322;
+    --parch: #e8ddc0;
+    --parch-dim: #a99e82;
+    --green: #4a9e5c;
+    --red: #b8493a;
+    --amber: #d9932b;
+    --grey: #7a7568;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--parch);
+    font-family: var(--serif);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
+
+  header.hero {
+    text-align: center;
+    padding: 72px 24px 48px;
+    border-bottom: 1px solid var(--ink-3);
+    background:
+      radial-gradient(ellipse 600px 300px at 50% -50px, rgba(201,162,39,0.12), transparent);
+  }
+  .sigil { font-size: 40px; color: var(--gold); letter-spacing: 0.5em; margin-bottom: 18px; }
+  h1 {
+    font-size: 42px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: var(--gold-bright);
+    letter-spacing: 0.02em;
+  }
+  .subtitle { color: var(--parch-dim); font-size: 17px; font-style: italic; max-width: 620px; margin: 0 auto; }
+
+  section { margin-top: 56px; }
+  h2 {
+    font-size: 15px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--ink-3);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h2 .glyph { font-size: 20px; }
+  h3 { color: var(--gold-bright); font-size: 18px; margin: 28px 0 6px; }
+  p { margin: 10px 0; }
+  .dim { color: var(--parch-dim); }
+  code, .mono {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--ink-2);
+    border: 1px solid var(--ink-3);
+    border-radius: 3px;
+    padding: 1px 6px;
+    color: var(--gold-bright);
+  }
+
+  .stages { display: grid; gap: 14px; margin-top: 24px; }
+  .stage {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    background: var(--ink-2);
+    border: 1px solid var(--ink-3);
+    border-radius: 6px;
+    padding: 18px;
+  }
+  .stage .g {
+    font-size: 30px;
+    color: var(--gold);
+    text-align: center;
+    align-self: start;
+    padding-top: 4px;
+  }
+  .stage h3 { margin: 0 0 4px; }
+  .stage p { margin: 4px 0; font-size: 15px; }
+  .arrow { text-align: center; color: var(--gold-dim); font-size: 20px; line-height: 0.5; }
+
+  .diagram { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 20px; }
+  .svc {
+    background: var(--ink-2);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+  }
+  .svc b { color: var(--gold-bright); display: block; font-size: 14px; margin-bottom: 4px; }
+  .svc span { font-size: 12px; color: var(--parch-dim); }
+  .svc.core { border-color: var(--gold); box-shadow: 0 0 18px rgba(201,162,39,0.15) inset; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--ink-3); }
+  th { color: var(--gold); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  td.mono, td .mono { font-family: var(--mono); font-size: 13px; }
+
+  .verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 18px; }
+  .v { border-radius: 6px; padding: 14px; font-size: 14px; border: 1px solid var(--ink-3); background: var(--ink-2); }
+  .v b { display: block; margin-bottom: 4px; font-size: 15px; }
+  .v.invest b { color: var(--green); }
+  .v.dont b { color: var(--red); }
+  .v.cond b { color: var(--amber); }
+  .v.ins b { color: var(--grey); }
+
+  .law {
+    border-left: 3px solid var(--gold);
+    padding: 12px 18px;
+    margin: 14px 0;
+    background: var(--ink-2);
+    font-size: 15px;
+  }
+  .law b { color: var(--gold-bright); }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink-3);
+    text-align: center;
+    color: var(--parch-dim);
+    font-size: 13px;
+    font-style: italic;
+  }
+  a { color: var(--gold-bright); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sigil">☉ ⚗ ♁</div>
+  <h1>The Screening Engine</h1>
+  <p class="subtitle">
+    An alchemy of geography: an interactive platform that transmutes raw
+    planetary data — sunlight, wind, terrain, borders, grids, roads — into
+    a single question answered honestly: <b>where is a microgrid worth building?</b>
+  </p>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="glyph">♁</span> The Great Work</h2>
+    <p>
+      Click any point on Earth (outside the USA, Europe, and China) and the
+      engine returns a verdict — <b>INVEST</b>, <b>DON'T INVEST</b>,
+      <b>CONDITIONAL</b>, or <b>INSUFFICIENT DATA</b> — with its full
+      reasoning: a composite score, five pillar scores, twenty category
+      scores, gate states, coverage, bounds, economics, and the vintage of
+      every number. Or draw the map's filters and it finds <b>every place
+      that passes</b>, rendered as clean zones over a dimmed world.
+    </p>
+    <p class="dim">
+      It runs as five Docker services behind a MapLibre single-page app.
+      Every stage is idempotent, re-runnable, and — like any good alchemy —
+      incapable of destroying what it has already made true.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="glyph">⚗</span> The Transmutation</h2>
+    <div class="stages">
+      <div class="stage">
+        <div class="g">♁</div>
+        <div>
+          <h3>Prima materia — raw earth</h3>
+          <p>Global Solar Atlas (PVOUT, GHI, temperature), Global Wind Atlas (50 m &amp; 100 m), Copernicus land cover &amp; DEM, the World Database on Protected Areas, CGAZ country &amp; district boundaries, and 28 GB of OpenStreetMap power infrastructure. Raw inputs are never modified.</p>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage">
+        <div class="g">⚗</div>
+        <div>
+          <h3>The alembic — ingestion connectors</h3>
+          <p>One idempotent connector per source: fetch → normalize → align to a common 30-arcsecond global grid → Cloud-Optimized GeoTIFFs into object storage (MinIO), catalogued in pgSTAC with vintages. All writes are atomic — a crash can never leave a partial truth where a valid one stood.</p>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage">
+        <div class="g">△</div>
+        <div>
+          <h3>The crucible — the scoring engine</h3>
+          <p>A pure function, no I/O: <code>evaluate(input_vector, config) → verdict</code>. Twenty categories over five pillars, normalized 0–100 by config-driven knot ramps and band lookups, weighted and renormalized over whatever data exists. Six tri-state gates (pass / fail / unknown). A parametric microgrid economics model (IRR, LCOE, payback, diesel parity) feeds three of the categories.</p>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage">
+        <div class="g">☉</div>
+        <div>
+          <h3>Aurum — verdicts and zones</h3>
+          <p>The same function powers three views: a single click, a district (median of its unexcluded pixels), and every pixel of the map at once — a conformance-tested vectorized mirror evaluates up to a million pixels in about a second, then cleans, polygonizes, and ranks the passing zones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="glyph">△</span> The Vessel</h2>
+    <p>Five containers, no vendor lock-in, portable to internal infrastructure:</p>
+    <div class="diagram">
+      <div class="svc"><b>db</b><span>Postgres 16 + PostGIS + pgSTAC — catalog, country table, boundaries, OSM power</span></div>
+      <div class="svc"><b>minio</b><span>S3 object store for the COG rasters</span></div>
+      <div class="svc"><b>raster</b><span>titiler-pgstac — colormapped tiles for any catalogued layer</span></div>
+      <div class="svc"><b>vector</b><span>tipg — OSM substations &amp; plants as vector tiles</span></div>
+      <div class="svc core"><b>scoring-api</b><span>FastAPI — evaluate, zones, config overrides, search, and the SPA itself</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="glyph">✶</span> The Four Natures of the Answer</h2>
+    <div class="verdicts">
+      <div class="v invest"><b>INVEST</b>Composite ≥ threshold (default 65), all gates pass, data sufficient. "Borderline" when within ±5.</div>
+      <div class="v dont"><b>DON'T INVEST</b>An exclusion (protected area, water, built-up, steep slope) or a failing gate — with reasons, no score computed.</div>
+      <div class="v cond"><b>CONDITIONAL</b>Scores pass but a gate is <i>unknown</i> — the gate is named, the verdict capped, never silently passed.</div>
+      <div class="v ins"><b>INSUFFICIENT DATA</b>Coverage below the minimum, or the [lo, hi] bounds straddle the threshold. Missing items are listed.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="glyph">☿</span> The Prime Law: Honesty over Comfort</h2>
+    <div class="law"><b>Nothing is ever imputed.</b> A missing metric drops out and the weights renormalize; it is never zero-filled.</div>
+    <div class="law"><b>Every number carries its vintage.</b> Hover any figure in the readout to see its source and year. Pending layers are greyed "not yet loaded" — the interface is built, the data arrives later.</div>
+    <div class="law"><b>INSUFFICIENT DATA is a first-class outcome,</b> not an error. Against a stub country table the whole world honestly answers "insufficient data" — that is an acceptance test, not a failure.</div>
+    <div class="law"><b>Unknown is not zero.</b> Unverified OSM coverage, null country fields, absent gates — all shown as unknown, never silently treated as pass or fail.</div>
+  </section>
+
+  <section>
+    <h2><span class="glyph">♄</span> The Proof (as measured)</h2>
+    <table>
+      <tr><th>Claim</th><th>Evidence</th></tr>
+      <tr><td>Engine correctness</td><td class="mono">36/36 tests; spec fixtures exact (composite 67.45)</td></tr>
+      <tr><td>Vectorized zones ≡ scalar engine</td><td class="mono">5 fixtures + 3,000 single + 200 batched randomized inputs, identical verdicts</td></tr>
+      <tr><td>Click → full readout</td><td class="mono">~0.3 s steady, 0.63 s cold (target &lt; 1 s)</td></tr>
+      <tr><td>Zones, country scale</td><td class="mono">~1.0 s (target &lt; 1 s); cache hits &lt; 50 ms</td></tr>
+      <tr><td>Zones, continent scale</td><td class="mono">2.3 s (target &lt; 3 s)</td></tr>
+      <tr><td>Power features indexed</td><td class="mono">747k lines · 181k substations · 2.8M plants</td></tr>
+      <tr><td>In-scope area</td><td class="mono">168 countries · 2,343 districts · 19% of world pixels</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="glyph">☽</span> What Is Still in the Flask</h2>
+    <table>
+      <tr><th>Pending</th><th>State</th></tr>
+      <tr><td>Country table (policy / economic / risk inputs)</td><td>Stub with 168 all-null rows in Postgres; the app honestly reports INSUFFICIENT DATA until real figures arrive</td></tr>
+      <tr><td>Copernicus DEM coverage</td><td>Delivered tiles cover only latitudes N00–N29 — slope, elevation, and slope-exclusion are honestly missing further south until the rest arrive</td></tr>
+      <tr><td>Mexico OSM extract, GHS-POP, wind power density</td><td>Interfaces built; layers greyed pending, treated exactly like missing data</td></tr>
+      <tr><td>Hosting hardening</td><td>Basic auth is one env var; Postgres zone cache available if multi-instance deployment needs it</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="glyph">☿</span> The Apparatus</h2>
+    <p class="dim">
+      Python 3.12 · FastAPI · rasterio / GDAL · scipy · shapely · pydantic ·
+      PostgreSQL 16 + PostGIS + pgSTAC · MinIO · titiler-pgstac · tipg ·
+      MapLibre GL JS (vendored, no build step, no runtime CDN) ·
+      Docker Compose · pytest. No external API is ever called at request time;
+      all external access happens in offline connectors.
+    </p>
+  </section>
+
+  <footer>
+    ☉ Built as an internal investment-screening instrument. ☉<br/>
+    As above, so below: as the data, so the verdict.
+  </footer>
+
+</div>
+</body>
+</html>
